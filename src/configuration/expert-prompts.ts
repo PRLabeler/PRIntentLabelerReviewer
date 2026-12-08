@@ -55,7 +55,7 @@ export function buildDefaultExpertPrompt(intention: ExpertIntention): string {
 }
 
 export class ExpertPromptStore {
-  constructor(private readonly pool: Pick<Pool, "query">) { }
+  constructor(private readonly pool: Pick<Pool, "query">) {}
 
   async getSummary(
     installationId: number,

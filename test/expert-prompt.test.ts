@@ -24,7 +24,9 @@ vi.mock("../src/configuration/expert-configuration-runtime.js", () => ({
 }));
 vi.mock("../src/configuration/expert-prompts.js", async (importOriginal) => {
   const actual =
-    await importOriginal<typeof import("../src/configuration/expert-prompts.js")>();
+    await importOriginal<
+      typeof import("../src/configuration/expert-prompts.js")
+    >();
   return {
     ...actual,
     getExpertPromptStore: vi.fn(),
@@ -208,7 +210,9 @@ describe("UI et routes de gestion du prompt expert", () => {
     expect(initialResponse.status).toBe(200);
     const initialHtml = await initialResponse.text();
     expect(initialHtml).toContain("Prompt par défaut");
-    expect(initialHtml).toContain('action="/settings/42/experts/bug/prompt/save"');
+    expect(initialHtml).toContain(
+      'action="/settings/42/experts/bug/prompt/save"',
+    );
 
     const saveResponse = await fetch(
       `${base}/settings/42/experts/bug/prompt/save`,
@@ -248,7 +252,9 @@ describe("UI et routes de gestion du prompt expert", () => {
       },
     );
     expect(invalidSave.status).toBe(400);
-    expect(await invalidSave.text()).toContain("Le prompt de l’expert est requis.");
+    expect(await invalidSave.text()).toContain(
+      "Le prompt de l’expert est requis.",
+    );
 
     const resetResponse = await fetch(
       `${base}/settings/42/experts/bug/prompt/reset`,
